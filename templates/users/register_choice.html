@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 style="text-align: center; margin-bottom: 40px;">Join as a Student or Teacher?</h2>
+    <div class="grid-3" style="max-width: 800px; margin: 0 auto; grid-template-columns: 1fr 1fr;">
+        <div class="card" style="text-align: center;">
+            <h3>I want to learn</h3>
+            <p style="margin: 20px 0; color: var(--text-muted);">Find regular speaking & writing practice.</p>
+            <a href="{% url 'register_student' %}" class="btn btn-primary">Join as Student</a>
+        </div>
+        <div class="card" style="text-align: center;">
+            <h3>I want to teach</h3>
+            <p style="margin: 20px 0; color: var(--text-muted);">Share knowledge and earn income.</p>
+            <a href="{% url 'register_teacher' %}" class="btn btn-primary">Join as Teacher</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

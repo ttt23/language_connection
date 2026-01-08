@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; padding: 40px 20px;">
+    <div class="card">
+        <h2 style="text-align: center; margin-bottom: 30px;">
+            {% if review %}Session Feedback{% else %}Rate Your Session{% endif %}
+        </h2>
+
+        <div style="text-align: center; margin-bottom: 20px; color: var(--text-muted);">
+            <p><strong>{{ booking.test_type }} Test</strong></p>
+            <p>with {% if user.is_student %}{{ booking.teacher.user.get_full_name }}{% else %}{{
+                booking.student.get_full_name }}{% endif %}</p>
+        </div>
+
+        {% if review %}
+        <!-- READ ONLY VIEW -->
+        <div style="text-align: center; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+            <div style="font-size: 2rem; color: #ffd700; margin-bottom: 15px;">
+                {% for i in "12345"|make_list %}
+                {% if forloop.counter <= review.rating %}★{% else %}☆{% endif %} {% endfor %} </div>
+                    <div style="text-align: left; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 6px;">
+                        <p style="white-space: pre-wrap;">{{ review.comment }}</p>
+                    </div>
+                    <div style="margin-top: 20px; text-align: right; color: var(--text-muted); font-size: 0.8rem;">
+                        Submitted on {{ review.created_at|date:"M d, Y" }}
+                    </div>
+            </div>
+            <div style="margin-top: 30px; text-align: center;">
+                <a href="{% url 'dashboard' %}" class="btn btn-text">Back to Dashboard</a>
+            </div>
+
+            {% else %}
+            <!-- EDITABLE FORM (Student Only) -->
+            <form method="post">
+                {% csrf_token %}
+
+                <div style="margin-bottom: 20px; text-align: center;">
+                    <label style="display: block; margin-bottom: 10px;">How would you rate the experience?</label>
+                    <div class="rating-input"
+                        style="display: flex; justify-content: center; gap: 15px; font-size: 1.5rem;">
+                        {% for radio in form.rating %}
+                        <label style="cursor: pointer;">
+                            {{ radio.tag }}
+                            <span style="margin-left: 2px;">{{ radio.choice_label }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px;">Your Feedback:</label>
+                    {{ form.comment }}
+                    <style>
+                        textarea {
+                            width: 100%;
+                            padding: 10px;
+                            border-radius: 6px;
+                            border: 1px solid rgba(255, 255, 255, 0.1);
+                            background: rgba(0, 0, 0, 0.2);
+                            color: white;
+                            resize: vertical;
+                        }
+                    </style>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Feedback</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    {% endblock %}

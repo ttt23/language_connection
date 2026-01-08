@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-section" style="text-align: center; padding: 60px 20px;">
+    <div class="container">
+        <h1
+            style="font-size: 3.5rem; margin-bottom: 20px; background: linear-gradient(to right, #fff, #6C63FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Prepare for IELTS, JLPT, HSK
+        </h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 40px;">
+            Connect with experienced tutors for real-time Speaking and Writing mock tests. Get instant feedback and
+            improve your score.
+        </p>
+        <div class="cta-buttons">
+            <a href="{% url 'teacher_list' %}" class="btn btn-primary"
+                style="font-size: 1.1rem; padding: 15px 30px;">Find a Tutor</a>
+            <a href="{% url 'register_student' %}" class="btn glass" style="margin-left: 20px; color: white;">Join as
+                Student</a>
+            <a href="{% url 'register_teacher' %}" class="btn glass" style="margin-left: 20px; color: white;">Become a
+                Teacher</a>
+        </div>
+    </div>
+</section>
+
+<section class="features" style="padding: 60px 0;">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 40px;">Why choose us?</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Real-time Mock Tests</h3>
+                <p style="margin-top: 10px; color: var(--text-muted);">Simulate real exam conditions with video calls.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Expert Feedback</h3>
+                <p style="margin-top: 10px; color: var(--text-muted);">Detailed scoring and advice from qualified
+                    teachers.</p>
+            </div>
+            <div class="card">
+                <h3>Flexible Scheduling</h3>
+                <p style="margin-top: 10px; color: var(--text-muted);">Book sessions at your convenience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

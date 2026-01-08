@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2>Find a Tutor</h2>
+        <form method="get" class="glass" style="display: flex; gap: 10px; padding: 10px; border-radius: 8px;">
+            <input type="text" name="language" placeholder="Language (e.g. English)"
+                style="margin: 0; min-width: 200px;">
+            <select name="skill" style="margin: 0;">
+                <option value="">All Skills</option>
+                <option value="speaking">Speaking</option>
+                <option value="writing">Writing</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+
+    <div class="grid-3">
+        {% for teacher in teachers %}
+        <div class="card">
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                {% if teacher.user.avatar %}
+                <img src="{{ teacher.user.avatar.url }}" alt="{{ teacher.user.username }}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
+                {% else %}
+                <div
+                    style="width: 60px; height: 60px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem;">
+                    {{ teacher.user.username|make_list|first|upper }}
+                </div>
+                {% endif %}
+                <div>
+                    <h3 style="margin: 0;">{{ teacher.user.first_name }} {{ teacher.user.last_name }}</h3>
+                    <p style="color: var(--accent); font-size: 0.9rem;">${{ teacher.hourly_rate }}/hr</p>
+                </div>
+            </div>
+
+            <p style="color: var(--text-muted); margin-bottom: 15px; line-height: 1.5;">
+                {{ teacher.bio|truncatewords:20 }}
+            </p>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+                <span
+                    style="font-size: 0.8rem; padding: 4px 8px; background: rgba(255,255,255,0.1); border-radius: 4px;">
+                    {{ teacher.languages }} </span>
+                {% if teacher.can_teach_speaking %}
+                <span
+                    style="font-size: 0.8rem; padding: 4px 8px; background: rgba(108, 99, 255, 0.2); color: #a29bfe; border-radius: 4px;">Speaking</span>
+                {% endif %}
+                {% if teacher.can_teach_writing %}
+                <span
+                    style="font-size: 0.8rem; padding: 4px 8px; background: rgba(0, 210, 211, 0.2); color: #81ecec; border-radius: 4px;">Writing</span>
+                {% endif %}
+            </div>
+
+            <a href="{% url 'teacher_detail' teacher.pk %}" class="btn btn-primary"
+                style="display: block; text-align: center;">View Profile</a>
+        </div>
+        {% empty %}
+        <p>No teachers found matching your criteria.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

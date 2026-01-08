@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container" style="padding: 40px 20px;">
+    <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h2 style="margin-bottom: 5px;">Session with
+                {% if user.is_student %}
+                {{ booking.teacher.user.get_full_name }}
+                {% else %}
+                {{ booking.student.get_full_name }}
+                {% endif %}
+            </h2>
+            <p style="color: var(--text-muted);">{{ booking.test_type }} Test Preview</p>
+        </div>
+        <a href="{% url 'dashboard' %}" class="btn glass">Exit Class</a>
+    </div>
+
+    <!-- Jitsi Container -->
+    <div id="meet" style="height: 600px; width: 100%; border-radius: 12px; overflow: hidden; background: #000;"></div>
+
+    <div style="margin-top: 20px; text-align: center; color: var(--text-muted);">
+        <p>Issues starting the meeting? Jitsi requires the host to log in.</p>
+        <a href="{{ booking.meeting_link }}" target="_blank" class="btn btn-primary" style="margin-top: 10px;">
+            Open in Full Window (Recommended for Hosts)
+        </a>
+    </div>
+
+</div>
+
+<!-- Jitsi External API -->
+<script src='https://meet.jit.si/external_api.js'></script>
+<script>
+    const domain = 'meet.jit.si';
+    const options = {
+        roomName: '{{ room_name }}',
+        width: '100%',
+        height: '100%',
+        parentNode: document.querySelector('#meet'),
+        userInfo: {
+            email: '{{ user.email }}',
+            displayName: '{{ user.get_full_name|default:user.username }}'
+        },
+        configOverwrite: {
+            startWithAudioMuted: true,
+            startWithVideoMuted: true
+        },
+        interfaceConfigOverwrite: {
+            SHOW_JITSI_WATERMARK: false
+        }
+    };
+    const api = new JitsiMeetExternalAPI(domain, options);
+</script>
+{% endblock %}
